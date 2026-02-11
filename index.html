@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine for Crush - Maravin</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 480px;
+        }
+
+        .main-img { max-width: 180px; margin-bottom: 10px; }
+        h1 { font-size: 20px; color: #333; margin: 10px 0; }
+
+        /* Area Tombol */
+        .btn-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 160px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn { background-color: #28a745; color: white; }
+        #noBtn { background-color: #dc3545; color: white; }
+
+        /* Elemen Kucing yang muncul di bawah YES */
+        #cat-area {
+            display: none; /* Sembunyi awal */
+            margin: 10px 0;
+            flex-direction: column;
+            align-items: center;
+        }
+        #cat-area img { width: 80px; }
+        #cat-area span { color: #666; font-size: 14px; margin-top: 5px; }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="main-card" class="container">
+        <img class="main-img" src="https://i.postimg.cc/fRyXjRbb/1.gif" alt="Rabbit">
+        
+        <h1>Hello <b>crush!</b><br>Will you be my Valentine?</h1>
+        
+        <div class="btn-wrapper">
+            <button id="yesBtn">Yes</button>
+
+            <div id="cat-area">
+                <img src="https://i.postimg.cc/hjL7PJ2T/3.gif" alt="Cat">
+                <span>Click it please...</span>
+            </div>
+
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="success-card" class="container hidden">
+        <img class="main-img" src="https://i.postimg.cc/gj5wgvJ4/4.gif" alt="Kiss">
+        <h2>Thank you so much 🖤🖤🖤</h2>
+        <p>See you <b>Crush!!!</b></p>
+        <p style="color: #ff4081; font-weight: bold;">- Maravin</p>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const catArea = document.getElementById('cat-area');
+        const mainCard = document.getElementById('main-card');
+        const successCard = document.getElementById('success-card');
+
+        // Logika Hover Tombol YES
+        yesBtn.addEventListener('mouseenter', () => {
+            catArea.style.display = 'flex'; // Munculkan kucing di bawah Yes
+            noBtn.classList.add('hidden'); // Hilangkan tombol No
+        });
+
+        yesBtn.addEventListener('mouseleave', () => {
+            catArea.style.display = 'none'; // Sembunyikan kucing
+            noBtn.classList.remove('hidden'); // Munculkan No kembali
+        });
+
+        // Logika Klik YES
+        yesBtn.addEventListener('click', () => {
+            mainCard.classList.add('hidden');
+            successCard.classList.remove('hidden');
+        });
+
+        // Tetap ada logika No lari (opsional, jika kursor sempat kena No sebelum ke Yes)
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+    </script>
+</body>
+</html>
